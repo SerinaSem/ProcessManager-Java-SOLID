@@ -1,64 +1,49 @@
 public abstract class Process {
 
-    enum State {
-        READY, RUNNING, BLOCKED
-    };
-
+    // --- Attributs communs à tous les processus ---
     private final String name;
-    private State state = State.READY;
+    private boolean ready = true;
     private int lastExecDate = 0;
 
+    // --- Constructeur ---
     public Process(String name) {
         this.name = name;
     }
 
-    // Méthode commune : exécute un quantum, affiche et mémorise la date
-    public void execQuantum(int date) {
-        System.out.println(date + ":" + name);
+    // --- Méthode exécutée à chaque quantum ---
+    // Affiche "date : nom" et met à jour la date d'exécution.
+    public boolean execQuantum(int date) {
+        System.out.println(date + " :" + this);
         lastExecDate = date;
+        return true;
     }
 
-    // Gestion des signaux (identique pour tous les processus)
-    public void handleSignal(String signal) {
-        switch (signal) {
-            case "block":
-                if (state == State.RUNNING) {
-                    System.out.println(name + " blocked");
-                    state = State.BLOCKED;
-                }
-                break;
-            case "unblock":
-                if (state == State.BLOCKED) {
-                    System.out.println(name + " unblocked");
-                    state = State.READY;
-                }
-                break;
-            case "sleep":
-                if (state == State.RUNNING) {
-                    state = State.READY;
-                }
-                break;
-            case "awake":
-                if (state == State.READY) {
-                    state = State.RUNNING;
-                }
-        }
+    // --- Gestion de l’état ready ---
+    public void block() {
+        System.out.println(name + " blocked");
+        ready = false;
     }
 
-    public boolean isReady() {
-        return state == State.READY;
+    public void unblock() {
+        System.out.println(name + " unblocked");
+        ready = true;
     }
 
-    //Méthode abstraite à implémenter dans les sous-classes
-    public abstract boolean isOver();
-
-    /* - getters -*/
+    // --- Getters ---
     public int getLastExecDate() {
         return lastExecDate;
     }
 
-    public String getName() {
-        return name;
+    public boolean isReady() {
+        return ready;
     }
 
+    // --- Méthode abstraite : doit être redéfinie ---
+    public abstract boolean IsOver();
+
+    // --- Affichage lisible du processus ---
+    @Override
+    public String toString() {
+        return name;
+    }
 }

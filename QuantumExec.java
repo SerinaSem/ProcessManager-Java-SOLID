@@ -1,3 +1,3 @@
 public interface QuantumExec {
-    void execQuantum(ProcessManager pm);
+    void execQuantum(ProcessManager processManager, int nbQuantum);
 }

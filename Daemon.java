@@ -1,12 +1,16 @@
 public class Daemon extends Process {
-    
+
     public Daemon(String name) {
         super(name);
     }
-        
-    // Un démon ne se termine jamais
+
     @Override
-    public boolean isOver() {
-        return false;
+    public boolean IsOver() {
+        return false; // Un démon ne s'arrête jamais
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() ;
     }
 }

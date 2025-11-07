@@ -1,20 +1,26 @@
 public class FiniteProcess extends Process {
+
     private int timeLeft;
 
     public FiniteProcess(String name, int duration) {
         super(name);
-        this.timeLeft = duration;
+        timeLeft = duration;
     }
 
     @Override
-    public void execQuantum(int date) {
-        super.execQuantum(date);
-        timeLeft = timeLeft - 1;
+    public boolean execQuantum(int date) {
+        super.execQuantum(date); // exécute le comportement commun
+        timeLeft--;              // décrémente la durée restante
+        return timeLeft != 0;
     }
 
     @Override
-    public boolean isOver() {
-        return timeLeft <= 0;
+    public boolean IsOver() {
+        return timeLeft == 0;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() ;
+    }
 }

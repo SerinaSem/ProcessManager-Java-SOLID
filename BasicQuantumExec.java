@@ -1,28 +1,18 @@
-import java.util.*;
-
 public class BasicQuantumExec implements QuantumExec {
-    
+
     @Override
-    public void execQuantum(ProcessManager pm) {
-        ArrayList<Process> processes = pm.getProcesses();
-        Process running = pm.getRunning();
-        ProcessSelector selector = pm.getSelector();
+    public void execQuantum(ProcessManager processManager, int nbQuantum) {
+        for (int i = 0; i < nbQuantum; i++) {
+            Process running = processManager.selectNext();
 
-        Process next = selector.selectNext(processes);
+            if (running != null) {
+                running.execQuantum(processManager.getDate());
 
-        if (next != null) {
-            if (running != null) running.handleSignal("sleep");
-
-            next.handleSignal("awake");
-            pm.setRunning(next);
-            next.execQuantum(pm.getDate());
-
-            if (next.isOver()) {
-                processes.remove(next);
-                if (pm.getRunning() == next) pm.setRunning(null);
+                if (running.IsOver())
+                    processManager.remove(running);
             }
-        }
 
-        pm.setDate(pm.getDate() + 1);
+            processManager.setDate(processManager.getDate() + 1);
+        }
     }
 }

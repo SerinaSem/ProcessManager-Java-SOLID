@@ -2,51 +2,36 @@ import java.util.ArrayList;
 
 public class ProcessManager {
 
-    private final ArrayList <Process> processes = new ArrayList<Process>();
+    private final ArrayList<Process> processes = new ArrayList<>();
     private int date = 0;
-    private Process running = null;
 
-    private final ProcessSelector selector;
-    private final QuantumExec quantumExec;
+    // Délégation (composition)
+    private final ProcessSelection processSelection = new RoundRobin();
+    private final QuantumExec quantumExec = new BasicQuantumExec();
 
-    public ProcessManager(ProcessSelector selector, QuantumExec quantumExec) {
-        this.selector = selector;
-        this.quantumExec = quantumExec;
+    public void add(Process process) {
+        processes.add(process);
+        System.out.println(process + " added");
     }
 
-    // constructeur par défaut (RoundRobin + exécution basique)
-    public ProcessManager() {
-        this(new RoundRobin(), new BasicQuantumExec());
+    public void remove(Process process) {
+        processes.remove(process);
     }
 
-    public void add(Process p) {
-        processes.add(p);
-        System.out.println(p.getName() + " new");
+    public Process selectNext() {
+        return processSelection.selectNext(processes);
     }
 
     public void execQuantum(int nbQuantum) {
-        for (int i = 0; i < nbQuantum; i++) {
-            quantumExec.execQuantum(this);
-        }
+        quantumExec.execQuantum(this, nbQuantum);
     }
 
-    // getters / setters nécessaires
-    public ArrayList<Process> getProcesses() {
-        return processes;
-    }   
+    // Getters/Setters
     public int getDate() {
         return date;
     }
+
     public void setDate(int date) {
         this.date = date;
-    }
-    public Process getRunning() {
-        return running;
-    }
-    public void setRunning(Process running) {
-        this.running = running;
-    }
-    public ProcessSelector getSelector() {
-        return selector;
     }
 }
